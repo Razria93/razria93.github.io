@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-28",
-  "version": "20261128-waystone-stellar-transition",
+  "updated": "2026-11-29",
+  "version": "20261129-waystone-expedition-page",
   "documents": [
     {
       "document": "combined",
       "pages": 108,
-      "sha256": "af2d6eead00a1d7f3ce0836b021235c1d0e753a4d163c42fed92a41ad3d7566a",
+      "sha256": "ca732f831b1bc1dea4e8b90fa1522ad37508c270c0a01e70962695171e9d0881",
       "url": "https://razria93.github.io/files/pdf/combined-review.pdf",
-      "version": "20261128-waystone-stellar-transition"
+      "version": "20261129-waystone-expedition-page"
     },
     {
       "document": "stellar",
@@ -34,8 +34,8 @@
       "document": "cooprpg",
       "url": "https://razria93.github.io/files/pdf/cooprpg-review.pdf",
       "pages": 19,
-      "sha256": "d9cd2b10da71fdb44dce8bdf1c8e4bbe85e9ca5951c397d25ec73937b9b18d74",
-      "version": "20261128-waystone-stellar-transition"
+      "sha256": "99703cf47b6ee6d62e351023c0e2cef83e44df04c76fd537dcfa83f8205d556a",
+      "version": "20261129-waystone-expedition-page"
     }
   ]
 }
