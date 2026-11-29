@@ -1,13 +1,13 @@
 {
   "updated": "2026-11-29",
-  "version": "20261129-waystone-expedition-page",
+  "version": "20261129-waystone-mvp-roadmap",
   "documents": [
     {
       "document": "combined",
       "pages": 108,
-      "sha256": "ca732f831b1bc1dea4e8b90fa1522ad37508c270c0a01e70962695171e9d0881",
+      "sha256": "5be9368b68ef29ffb1f3c30d279899dccdd4a4eeb007da49963137700094854d",
       "url": "https://razria93.github.io/files/pdf/combined-review.pdf",
-      "version": "20261129-waystone-expedition-page"
+      "version": "20261129-waystone-mvp-roadmap"
     },
     {
       "document": "stellar",
@@ -34,8 +34,8 @@
       "document": "cooprpg",
       "url": "https://razria93.github.io/files/pdf/cooprpg-review.pdf",
       "pages": 19,
-      "sha256": "99703cf47b6ee6d62e351023c0e2cef83e44df04c76fd537dcfa83f8205d556a",
-      "version": "20261129-waystone-expedition-page"
+      "sha256": "e38b4909e2d805fe9c5c0ddcbcca00a1e5a7d9dc1c818f96f108caafb05ed96a",
+      "version": "20261129-waystone-mvp-roadmap"
     }
   ]
 }
