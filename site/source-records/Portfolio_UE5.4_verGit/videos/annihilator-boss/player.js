@@ -18,9 +18,9 @@
     return [Math.floor(seconds / 60), Math.floor(seconds % 60)].map(n => String(n).padStart(2, "0")).join(":");
   }
 
-  function showPosition(destination) {
+  function showPosition() {
     const { chapters } = sources[mode];
-    const at = typeof destination === "number" ? destination : pending ?? video.currentTime;
+    const at = pending ?? video.currentTime;
     const active = chapters.findLastIndex(chapter => chapter.start <= at + 0.02);
     if (active !== selectedIndex && active >= 0) {
       selectedIndex = active;
@@ -41,11 +41,16 @@
     clock.textContent = stamp(at) + " / " + displayedDuration[mode];
   }
 
+  function applyPendingSeek() {
+    if (pending === null || video.readyState < 1) return;
+    if (!video.seeking && Math.abs(video.currentTime - pending) < 0.01) pending = null;
+    else video.currentTime = pending;
+  }
+
   function seek(index) {
-    const at = sources[mode].chapters[index].start;
-    if (video.readyState >= 1) video.currentTime = at;
-    else pending = at;
-    showPosition(at);
+    pending = sources[mode].chapters[index].start;
+    applyPendingSeek();
+    showPosition();
     video.play().catch(() => {});
   }
 
@@ -89,14 +94,16 @@
 
   video.addEventListener("loadedmetadata", () => {
     video.style.aspectRatio = video.videoWidth + " / " + video.videoHeight;
-    if (pending !== null) {
-      const at = pending;
+    applyPendingSeek();
+    showPosition();
+  });
+  video.addEventListener("seeked", () => {
+    if (pending !== null && !video.seeking && Math.abs(video.currentTime - pending) < 0.5) {
       pending = null;
-      video.currentTime = at;
     }
     showPosition();
   });
-  for (const event of ["timeupdate", "seeked", "durationchange"]) video.addEventListener(event, showPosition);
+  for (const event of ["timeupdate", "durationchange"]) video.addEventListener(event, showPosition);
   for (const event of ["play", "pause", "ended"]) video.addEventListener(event, () => {
     playback.textContent = video.paused || video.ended ? "재생" : "일시정지";
   });
