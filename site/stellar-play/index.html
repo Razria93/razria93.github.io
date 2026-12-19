@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a171b">
+<meta name="referrer" content="no-referrer">
+<title>Project Stellar · 전투 플레이</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:#0a171b;color:#f8faf9}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center}
+main{width:min(100% - 64px,1640px,calc((100svh - 166px) * 1.77778));margin:26px 0}
+header,footer,nav,.logo,a{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{margin:0 0 17px;gap:14px}
+.logo{font:750 21px/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;gap:10px;white-space:nowrap}
+.logo svg{width:26px;height:26px;color:#72d8bf}
+nav{gap:4px}
+a{color:#bed0d2;text-decoration:none;padding:10px 16px;gap:10px;font-size:15px;font-weight:700;border-radius:5px}
+time{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+a[aria-current]{color:#89edd3;background:#163a39}
+a:hover{background:#204949;color:white}
+a:focus-visible,button:focus-visible{outline:3px solid #82eed4;outline-offset:3px}
+section{position:relative;aspect-ratio:16/9;width:100%;background:black;box-shadow:0 12px 40px #0003}
+video{width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+#start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(60px,7vw,90px);aspect-ratio:1;border-radius:50%;background:#ffffffed;color:#006958;box-shadow:0 4px 24px #0005;display:grid;place-items:center}
+#start:hover{background:white}
+#start svg{width:45%}
+#notice{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#101f22;text-align:center;font-size:15px;gap:16px;padding:12px;word-break:keep-all}
+#notice button{background:#8eedcf;color:#0a302c;padding:10px 20px;border-radius:4px;font-weight:700}
+footer{margin:16px 0 0;gap:10px}
+h1{font-size:clamp(16px,1.4vw,21px);letter-spacing:-.025em;line-height:1.45;margin:0}
+.meta{color:#b3c9ca;font:500 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:.02em}
+@media(max-width:760px) and (orientation:portrait){
+ main{width:100%;margin:0}
+ header{flex-direction:column;align-items:flex-start;padding:0 18px;margin-bottom:12px;gap:24px}
+ nav{width:100%;gap:8px}
+ a{flex:1;justify-content:center;padding:12px 6px}
+ footer{padding:0 18px;margin-top:14px;flex-wrap:wrap}
+ .meta{font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ main{width:100%;margin:0}
+ header,footer{display:none}
+ section{height:100vh;height:100dvh;aspect-ratio:auto;box-shadow:none}
+ video{object-fit:contain}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0 19.4 12.6 32 16 19.4 19.4 16 32 12.6 19.4 0 16 12.6 12.6Z"/><path d="m26 1 1.2 3.8L31 6l-3.8 1.2L26 11l-1.2-3.8L21 6l3.8-1.2Z"/></svg>Project Stellar</div>
+<nav aria-label="플레이 영상 선택">
+<a id="boss" href="?clip=boss">보스전 <time datetime="PT4M23S">04:23</time></a>
+<a id="droids" href="?clip=droids">일반전 <time datetime="PT1M13S">01:13</time></a>
+</nav>
+</header>
+<section aria-labelledby="title">
+<video controls playsinline preload="auto" aria-labelledby="title"></video>
+<button type="button" id="start" aria-label="영상 재생" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3 29 16 8 29Z" fill="currentColor"/></svg></button>
+<div id="notice" role="status" hidden>영상을 불러오지 못했습니다.<button type="button" id="retry">다시 재생</button></div>
+<noscript>이 페이지에서 영상을 보려면 자바스크립트를 켜 주세요.</noscript>
+</section>
+<footer><h1 id="title"></h1><span class="meta">QHD&nbsp; · &nbsp;60 FPS</span></footer>
+</main>
+<script>
+'use strict';
+const clips={
+  boss:['Annihilator 보스전','Stellar-Annihilator-Full-Fight-QHD60-1x.mp4'],
+  droids:['드로이드 일반전','Stellar-Droid-Encounter-QHD60-1x.mp4']
+};
+const key=new URLSearchParams(location.search).get('clip')==='droids'?'droids':'boss';
+const [label,asset]=clips[key];
+const video=document.querySelector('video'),start=document.getElementById('start'),notice=document.getElementById('notice');
+document.getElementById(key).setAttribute('aria-current','page');
+document.getElementById('title').textContent=label;
+document.title=label+' · Project Stellar';
+video.addEventListener('playing',()=>{start.hidden=true;notice.hidden=true});
+video.addEventListener('play',()=>{start.hidden=true});
+video.addEventListener('error',()=>{notice.hidden=false;start.hidden=true});
+function play(){
+  video.play().catch(e=>{
+    if(e.name==='NotAllowedError') start.hidden=false;
+    else if(e.name!=='AbortError') notice.hidden=false;
+  });
+}
+start.addEventListener('click',play);
+document.getElementById('retry').addEventListener('click',()=>{notice.hidden=true;video.load();play()});
+video.src='https://github.com/Razria93/razria93.github.io/releases/download/stellar-gameplay-20261211/'+asset;
+play();
+</script>
+</body>
+</html>
