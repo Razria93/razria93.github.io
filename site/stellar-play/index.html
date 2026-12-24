@@ -2,98 +2,896 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a171b">
-<meta name="referrer" content="no-referrer">
-<title>Project Stellar · 전투 플레이</title>
-<link rel="icon" href="data:,">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'sha256-Q7tY8eXg+KibT09JF4zhKebySVSCU190aT+LUx9iF2o=' https://www.youtube.com https://s.ytimg.com; connect-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; object-src 'none'; base-uri 'none'">
+<title>Project Stellar · 전투 영상</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:#0a171b;color:#f8faf9}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center}
-main{width:min(100% - 64px,1640px,calc((100svh - 166px) * 1.77778));margin:26px 0}
-header,footer,nav,.logo,a{display:flex;align-items:center}
-header,footer{justify-content:space-between}
-header{margin:0 0 17px;gap:14px}
-.logo{font:750 21px/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;gap:10px;white-space:nowrap}
-.logo svg{width:26px;height:26px;color:#72d8bf}
-nav{gap:4px}
-a{color:#bed0d2;text-decoration:none;padding:10px 16px;gap:10px;font-size:15px;font-weight:700;border-radius:5px}
-time{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
-a[aria-current]{color:#89edd3;background:#163a39}
-a:hover{background:#204949;color:white}
-a:focus-visible,button:focus-visible{outline:3px solid #82eed4;outline-offset:3px}
-section{position:relative;aspect-ratio:16/9;width:100%;background:black;box-shadow:0 12px 40px #0003}
-video{width:100%;height:100%;display:block}
+:root{color-scheme:dark;--green:#8cead5;--ink:#0a171b;--dark:#102326;--soft:#aec3c5;--line:#294045;font-family:"Pretendard","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:#f8faf9;background:var(--ink);font-synthesis:none}
+body{margin:0;min-height:100svh;word-break:keep-all;letter-spacing:-.02em}
+button,a,select{color:inherit;cursor:pointer;font:inherit;text-decoration:none;letter-spacing:inherit;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+select{border:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:-3px;border-radius:4px}
+button:disabled{opacity:.34;cursor:default}
 [hidden]{display:none!important}
-button{font:inherit;color:inherit;cursor:pointer;border:0}
-#start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(60px,7vw,90px);aspect-ratio:1;border-radius:50%;background:#ffffffed;color:#006958;box-shadow:0 4px 24px #0005;display:grid;place-items:center}
-#start:hover{background:white}
-#start svg{width:45%}
-#notice{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#101f22;text-align:center;font-size:15px;gap:16px;padding:12px;word-break:keep-all}
-#notice button{background:#8eedcf;color:#0a302c;padding:10px 20px;border-radius:4px;font-weight:700}
-footer{margin:16px 0 0;gap:10px}
-h1{font-size:clamp(16px,1.4vw,21px);letter-spacing:-.025em;line-height:1.45;margin:0}
-.meta{color:#b3c9ca;font:500 13px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:.02em}
-@media(max-width:760px) and (orientation:portrait){
- main{width:100%;margin:0}
- header{flex-direction:column;align-items:flex-start;padding:0 18px;margin-bottom:12px;gap:24px}
- nav{width:100%;gap:8px}
- a{flex:1;justify-content:center;padding:12px 6px}
- footer{padding:0 18px;margin-top:14px;flex-wrap:wrap}
+svg{display:inline-block;flex-shrink:0;width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;vertical-align:middle}
+time,output,.meta,.context,.chapters{font-variant-numeric:tabular-nums}
+.review{background:#eff4f5;color:#142e38;border-bottom:1px solid #d9e5e6}
+.reviewbar,.reviewtools,#board{width:min(95%,1920px);margin:0 auto}
+.reviewbar,.reviewtools,.label,.mast,.logo,.clips,.clips button,footer,.sources,.sources button,.fast,.fast button,.testgroup,.options,.modes,.modes button,.options button,.context,.label a,.label div,.deckline,.deckline button,.cap,.chapter{display:flex;align-items:center}
+.reviewbar{justify-content:space-between;min-height:74px;gap:22px;flex-wrap:wrap;padding:12px 0}
+.reviewbar h1{margin:0;font-size:20px;letter-spacing:-.055em;color:#132e34}
+.options,.modes{gap:4px}
+.options button,.modes button{justify-content:center;font-size:14px;font-weight:700;border-radius:6px;height:38px;padding:0 14px;gap:7px;white-space:nowrap}
+.options button{color:#52686e}
+.options button span{font-size:14px}
+.options button[aria-pressed=true]{background:#076558;color:#fff}
+.modes{padding:3px;background:#dbe5e6;color:#49616a;border-radius:7px}
+.modes button{height:32px;padding:0 11px;gap:6px;font-size:13px}
+.modes button[aria-pressed=true]{background:white;color:#13343b;box-shadow:0 1px 4px #06161917}
+.reviewbar button[aria-pressed=false]:hover{background:#cddfdf;color:#003c37}
+.reviewbar button:focus-visible{outline-color:#15b7a4}
+.reviewtools{padding:14px 0;justify-content:space-between;gap:14px;min-height:64px;border-bottom:1px solid var(--line)}
+.context{font-size:13px;color:#aec3c5;gap:14px}
+#stamp{color:#cde2e2;padding-right:14px;border-right:1px solid #476368;font-weight:700}
+.testgroup{gap:5px}
+.testgroup label{font-size:14px;margin-right:8px;color:#e8f1f1;font-weight:600}
+.testgroup button,.select{border:1px solid #345057;border-radius:6px;height:36px;background:#13262c}
+.testgroup button{width:36px;flex-shrink:0}
+.testgroup button:hover:enabled{color:var(--green);background:#173539}
+.testgroup button svg{height:15px}
+.select{position:relative;width:min(330px,41vw)}
+.select select{appearance:none;width:100%;height:100%;color:#dff3ef;font-size:14px;padding:0 34px 0 12px;background:transparent;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.select svg{position:absolute;right:10px;top:8px;pointer-events:none;color:var(--green)}
+.select option{background:#12242b;color:#f1f9f8}
+#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 22px;align-items:start;padding:21px 0 32px}
+.pane{min-width:0;container:frame / inline-size}
+.label{justify-content:space-between;gap:8px;margin:0 0 12px;min-height:30px}
+.label div{gap:11px}
+.label b{display:inline-flex;align-items:center;justify-content:center;background:#80e4cf;color:#092522;font-size:14px;padding:4px 10px;border-radius:4px;font-weight:750}
+.old .label b{background:#374c52;color:#edf4f5}
+.label span{font-size:15px;font-weight:650;color:#eef7f8}
+.label a{font-size:13px;color:#b7ccce;gap:5px}
+.label a svg{width:14px;height:14px}
+.label a:hover{color:var(--green)}
+.player{background:var(--ink);width:100%}
+body[data-entry=index]:not([data-view=solo]) .player{border:1px solid var(--line);padding:clamp(12px,2.6cqw,25px);border-radius:10px;box-shadow:0 9px 25px #01090e45}
+.mast,.clips,.logo,footer,.sources button{gap:10px}
+.mast,footer{justify-content:space-between}
+.mast{margin:0 0 17px;gap:14px}
+.logo{font:750 21px/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.logo svg{fill:currentColor;color:#72d8bf;stroke:none;width:26px;height:26px}
+.clips{gap:4px}
+.clips button{color:#bed0d2;padding:10px 16px;gap:10px;font-size:15px;font-weight:700;border-radius:5px}
+.clips time{font-size:13px;font-weight:500}
+.clips button[aria-pressed=true]{color:#89edd3;background:#163a39}
+.clips button:hover,.sources .raw:hover,.fast button:hover,.chapters button:hover{background:#204949;color:white}
+.screen{position:relative;aspect-ratio:16/9;background:black;box-shadow:0 12px 40px #0003;overflow:hidden;width:100%;isolation:isolate;align-self:start;flex:none}
+.surface,.screen video,.screen canvas,.action,.fault{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:contain}
+.surface{background-size:contain;background-position:center;background-repeat:no-repeat}
+.screen video,.screen canvas{pointer-events:none}
+.screen:fullscreen,.wide{height:100%;aspect-ratio:auto;background:#000;z-index:100;container-type:normal}
+.screen canvas{object-fit:contain;aspect-ratio:16/9}
+.wide{position:fixed;inset:0;width:100vw;height:100dvh}
+.deck{position:absolute;bottom:0;left:0;right:0;padding:clamp(16px,4cqw,52px) clamp(9px,1.5cqw,20px) clamp(4px,.9cqw,14px);background:linear-gradient(transparent,#000000a6 64%,#000d);opacity:1;pointer-events:none;transition:opacity .16s}
+.deckline{gap:clamp(5px,.8cqw,14px);height:clamp(26px,3.1cqw,42px)}
+.deckline button,.deck input{pointer-events:auto}
+.deckline button{justify-content:center;width:clamp(28px,3cqw,42px);height:100%;color:white}
+.deckline button:hover{color:var(--green)}
+.deckline button svg{width:clamp(17px,1.65cqw,24px);height:clamp(17px,1.65cqw,24px)}
+.spacer{flex:1}
+.time{font:500 clamp(12px,1.25cqw,15px) Arial,sans-serif;letter-spacing:.02em;color:white;font-variant-numeric:tabular-nums}
+.deck input{display:block;appearance:none;height:18px;background:transparent;margin:0;cursor:pointer;--amount:0%;outline-offset:0}
+.deck input.volume{width:clamp(52px,7cqw,95px)}
+.deck input.scrub{width:100%}
+.deck input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#f9ffff var(--amount),#fff6 var(--amount));height:4px;border-radius:4px}
+.deck input::-moz-range-track{background:#fff6;height:4px}
+.deck input::-moz-range-progress{background:white}
+.deck input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:100%;background:white;opacity:0}
+.deck input:hover::-webkit-slider-thumb,.deck input:focus-visible::-webkit-slider-thumb,.deck input.volume::-webkit-slider-thumb{opacity:1}
+.quiet .deck:not(:has(:focus-visible)){opacity:0}
+.quiet.running .screen,.quiet.running .screen .action{cursor:none}
+.fault{background:#0d2229e6;display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;gap:12px;padding:12px;font-size:14px}
+.retry{background:var(--green);font-weight:bold;color:#0b2726;border-radius:5px;padding:7px 12px}
+footer{margin:16px 0 0;position:relative}
+.foottext{min-width:0}
+h2{font-size:clamp(16px,1.7cqw,21px);line-height:1.45;letter-spacing:-.035em;margin:0}
+.meta{color:#aec4c5;font:500 13px/1.45 "Segoe UI",system-ui,sans-serif;letter-spacing:.02em;display:block;margin-top:4px;white-space:nowrap}
+.old .foottext{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.old .meta{margin-top:0}
+.variant-a .foottext{display:flex;align-items:center;justify-content:space-between;flex:1;gap:8px;flex-wrap:wrap}
+.variant-a .meta{margin-top:0}
+.sources{gap:2px;border:1px solid #345055;border-radius:6px;padding:3px;flex-shrink:0}
+.sources button{padding:7px 12px;gap:6px;font-size:14px;font-weight:650;border-radius:4px;line-height:1.4}
+.youtube{color:#9bacb1;cursor:help}
+.raw{color:var(--green);background:#163a39}
+.fast{border-top:1px solid var(--line);margin-top:17px;padding-top:12px;gap:8px}
+.fast button{border-radius:5px;color:#e4f0f1;padding:9px 14px;gap:10px;font-size:14px;font-weight:630;line-height:1.4}
+.fast button time{font:500 13px Consolas,monospace;color:#aabfc1}
+.fast button.active{background:#163a39;color:#9aedd8}
+.fast button.active time{color:inherit}
+.fast button[data-fold]{margin-left:auto;border:1px solid #385158;gap:6px}
+.fast button[aria-expanded=true] svg{transform:rotate(180deg)}
+.folded{margin-top:12px}
+.chapters{position:relative}
+.folded .chapters{display:grid;grid-template-rows:repeat(8,auto);grid-auto-flow:column;column-gap:18px}
+.folded .chapters:has(button:last-child:nth-child(12)){grid-template-rows:repeat(6,auto)}
+.chapters button{display:flex;gap:14px;align-items:center;color:#d9e5e8;border-left:3px solid transparent;width:100%;text-align:left;padding:10px 14px;line-height:1.4;font-size:14px;letter-spacing:-.035em}
+.chapters time{font:500 13px/1.4 Consolas,monospace;color:#9fb7b9;letter-spacing:0}
+.chapters button[aria-current=step]{border-left-color:#86e9d0;background:#163a39;color:#93efd8;font-weight:700}
+.chapters button[aria-current=step] time{color:inherit}
+.variant-c .layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,24cqw,350px);gap:18px}
+aside{display:flex;flex-direction:column;min-height:0;height:0;min-height:100%;border:1px solid #2b454e;background:#102328;border-radius:6px;overflow:hidden}
+aside .chapters{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#4a696e #112329;scrollbar-width:thin}
+aside .chapters button:last-child{position:sticky;bottom:0;background:#142f33;box-shadow:0 -1px #305254;color:#d6f2ee}
+aside .chapters button:last-child:hover{background:#204949}
+aside .chapters button:last-child[aria-current=step]{background:#19433f;color:#93efd8}
+.cap{color:#eff8f8;font-size:15px;font-weight:700;padding:12px 15px;border-bottom:1px solid var(--line);gap:9px}
+.cap svg{color:#83d9c8}
+.cap span{color:#a9c3c5;font-size:13px;font-weight:500}
+#board[data-view=solo]{display:block;max-width:1640px;width:min(calc(100% - 64px),1640px,calc((100svh - var(--offset)) * 1.7778 + var(--extra,0px)));--offset:340px;padding-top:15px}
+#board[data-view=solo]:has(.variant-b:not([hidden])){--offset:405px}
+#board[data-view=solo]:has(.variant-c:not([hidden])){--extra:330px}
+body:not([data-entry=index]){display:grid;place-items:center}
+body:not([data-entry=index]) #board[data-view=solo]{--offset:188px;padding:0;margin:24px auto}
+body:not([data-entry=index]) #board[data-view=solo]:has(.variant-b:not([hidden])){--offset:250px}
+body:not([data-entry=index]) #board[data-view=solo]:has(.old:not([hidden])){--offset:166px}
+body:not([data-entry=index]) .label{display:none}
+#message:not(:empty){position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#e2f9f3;color:#133a36;border-radius:6px;padding:12px 17px;box-shadow:0 4px 32px #0008;font-size:14px;max-width:90vw;width:max-content;z-index:8}
+@container frame (max-width:940px){
+ .logo{font-size:18px;gap:7px}
+ .logo svg{width:22px;height:22px}
+ .mast{margin-bottom:13px}
+ .clips button{font-size:14px;padding:8px 11px;gap:7px}
+ .clips time{font-size:12px}
+ footer{margin-top:12px}
  .meta{font-size:12px}
+ .sources button{font-size:13px;padding:6px 9px}
+ .sources svg{width:16px}
+ .fast{margin-top:12px;padding-top:10px;gap:3px}
+ .fast button{padding:8px 9px;gap:6px;font-size:13px}
+ .fast button time{font-size:12px}
+ .fast button svg{width:14px}
+ .chapters button{font-size:13px;padding:8px 9px;gap:9px}
+ .chapters time{font-size:12px}
+ .cap{padding:8px 11px;font-size:14px}
+ .variant-c .layout,.layout:has(aside:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(202px,31cqw,260px);gap:10px}
 }
+@container frame (max-width:670px){
+ .fast{justify-content:space-between;gap:4px}
+ .fast button{flex-direction:column-reverse;align-items:flex-start;gap:3px;padding:6px 8px;font-size:13px}
+ .fast button[data-fold]{flex-direction:row;align-items:center}
+ .fast button time{font-size:11px}
+ .meta{font-size:11px}
+ h2{font-size:15px}
+ .sources button{padding:6px 7px}
+ .sources svg{display:none}
+ .chapters button{font-size:12px;padding:8px 5px;gap:7px}
+}
+@container frame (max-width:545px){
+ .mast{flex-direction:column;align-items:stretch;gap:12px}
+ .clips{width:100%;gap:8px}
+ .clips button{flex:1;justify-content:center;padding:9px 4px}
+ .logo{font-size:18px}
+ .old .foottext{flex-wrap:wrap}
+ .label{margin-bottom:10px}
+ .label span{font-size:13px}
+ .label b{font-size:12px}
+ .label div{gap:6px}
+ .label a{font-size:12px}
+ footer{flex-direction:column;align-items:stretch;gap:10px}
+ .foottext{display:block}
+ .sources{align-self:flex-start}
+ .sources button{padding:7px 13px}
+ .sources svg{display:block}
+ .fast{flex-wrap:wrap;gap:6px}
+ .fast button{flex:1;align-items:center;min-width:26%;gap:4px}
+ .fast button[data-fold]{justify-content:center;flex:1 0 100%;min-height:37px}
+ .volume:not(.screen:fullscreen *){display:none!important}
+ .folded .chapters,.folded .chapters:has(button:last-child:nth-child(12)){display:block}
+ .variant-c .layout,.layout:has(aside:not([hidden])){display:flex;flex-direction:column;gap:12px}
+ .chapters button{font-size:14px;padding:11px 10px;gap:14px}
+ aside{height:274px;min-height:0}
+ .cap{padding:9px 12px}
+}
+@media(max-width:1050px){
+ .reviewbar{gap:6px}
+ .reviewbar h1{font-size:17px}
+ .options button,.modes button{padding:0 10px;font-size:13px}
+ .options button span{font-size:13px}
+ .context{font-size:12px}
+ .testgroup{gap:4px}
+ .select{width:280px}
+ #board{gap:20px 14px}
+}
+@media(max-width:900px){
+ #board{grid-template-columns:minmax(0,1fr)}
+ .reviewbar h1{flex:1}
+ .options{order:3;width:100%;margin-top:7px;justify-content:space-between}
+ .options button{flex:1;gap:4px;padding:0 4px}
+ .reviewbar{padding:10px 0}
+ .testgroup{width:100%}
+ .select{flex:1;width:auto;min-width:0}
+ .reviewtools{flex-wrap:wrap;padding:12px 0;gap:8px}
+ .context{width:100%;justify-content:space-between}
+ #stamp{border:0}
+ #board[data-view=solo]{width:95%}
+ .label a{font-size:12px}
+}
+@media(max-width:560px){
+ .reviewbar,.reviewtools,#board,#board[data-view=solo]{width:calc(100% - 26px)}
+ .reviewbar h1{font-size:16px}
+ .modes{gap:1px}
+ .modes button{font-size:12px;padding:0 8px;height:30px}
+ .modes svg{display:none}
+ .options button{font-size:13px;white-space:nowrap;min-width:0}
+ .options button:first-child{flex:.58}
+ .options button span{font-size:12px}
+ .testgroup label{display:none}
+ .select select{font-size:13px}
+ #board{padding-top:14px}
+ .index .player{padding:0}
+ body:not([data-entry=index]){display:block}
+ body:not([data-entry=index]) #board[data-view=solo]{margin:15px auto;width:100%}
+ body:not([data-entry=index]) .mast,body:not([data-entry=index]) footer,body:not([data-entry=index]) .fast,body:not([data-entry=index]) .folded{margin-inline:12px}
+}
+@media(max-width:370px){.modes button{padding:0 5px}.options button,.options button span{font-size:11px}.label span{font-size:12px}.label a{font-size:11px}.label a svg{width:12px}.label b{padding:4px 6px}.reviewbar h1{font-size:14px}}
+@media(max-height:680px){#board[data-view=solo]{width:min(95%,1340px)}}
 @media(max-height:540px) and (orientation:landscape){
- main{width:100%;margin:0}
- header,footer{display:none}
- section{height:100vh;height:100dvh;aspect-ratio:auto;box-shadow:none}
- video{object-fit:contain}
+ .mast{margin:0 0 8px}
+ body:not([data-entry=index]) #board[data-view=solo]{margin:6px auto}
+ body:not([data-entry=index]) #board[data-view=solo]:not(:has(.variant-c:not([hidden]))) .screen:not(:fullscreen):not(.wide){aspect-ratio:unset;height:calc(100dvh - 96px)}
+ body:not([data-entry=index]) #board[data-view=solo]:has(.variant-b:not([hidden])) .screen:not(:fullscreen):not(.wide){height:calc(100dvh - 177px)}
+ body:not([data-entry=index]) #board[data-view=solo]:has(.old:not([hidden])){width:100%}
+ body:not([data-entry=index]) .old .mast,body:not([data-entry=index]) .old footer{display:none}
+ body:not([data-entry=index]) #board[data-view=solo]:has(.old:not([hidden])) .screen{height:100dvh}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Only the mobile layout changes. The desktop C stylesheet stays in force. */
+body[data-entry=c]:has(.player[data-mobile]){display:block;min-height:100dvh;background:#0a171b}
+body[data-entry=c]:has(.player[data-mobile]) #board[data-view=solo]{width:100%;margin:0;max-width:none}
+.player[data-mobile]{--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
+.player[data-mobile] .mast{margin:0}
+.player[data-mobile] .layout{display:contents}
+.player[data-mobile] .screen:not(:fullscreen):not(.wide){grid-area:screen;align-self:center;justify-self:center}
+.player[data-mobile] footer{grid-area:info;margin:0;min-width:0}
+.player[data-mobile] aside{grid-area:chapters;min-height:0;height:auto;min-width:0}
+.player[data-mobile] .cap{flex-shrink:0;display:flex;gap:8px;padding:0 13px;height:40px}
+.player[data-mobile] .cap span{margin-left:auto;color:#c0d6d6}
+.player[data-mobile] .chapters{overscroll-behavior-y:contain;scrollbar-width:thin}
+.player[data-mobile] .chapters button{font-size:14px;min-height:var(--row-h,44px);height:var(--row-h,44px);padding:0 12px;gap:14px;line-height:1.26}
+.player[data-mobile] .chapters button span{flex:1}
+.player[data-mobile] .chapters time{font-size:13px}
+.player[data-mobile] .cue-scroll button:last-child{position:static;bottom:auto;box-shadow:none}
+.player[data-mobile] .cue-scroll button:last-child:not(:hover,:focus-visible,[aria-current]){color:#d9e5e8;background:none}
+.player[data-mobile] .cue-scroll button[aria-current]{background:#163a39;color:#93efd8}
+.player[data-mobile] .last-cue{flex-shrink:0;overflow:visible;border-top:1px solid #375456}
+.player[data-mobile] .last-cue button:last-child{position:static;height:44px;min-height:44px;box-shadow:none}
+.player[data-mobile] .last-cue button::after{content:"";width:0;height:0;border-left:8px solid var(--green);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:5px}
+.player[data-mobile] .sources{margin:0}
+.player[data-mobile] .volume{display:none}
+.player[data-mobile] [data-chapter-toggle]{display:inline-flex;gap:6px;align-items:center;justify-content:center;font-size:13px;font-weight:650;border:1px solid #385758;color:#bdf4e9;padding:0 11px;border-radius:5px;min-height:34px;white-space:nowrap}
+.player[data-mobile] [data-chapter-toggle]:hover{background:#193e40}
+.player[data-mobile] [data-chapter-toggle] svg{width:16px}
+.player[data-mobile=portrait]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"mast" "screen" "info" "chapters";padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.player[data-mobile=portrait] .mast{grid-area:mast;flex-direction:column;gap:10px;align-items:stretch;margin:0 12px 10px}
+.player[data-mobile=portrait] .clips{justify-content:stretch}
+.player[data-mobile=portrait] .clips button{flex:1;justify-content:center;min-height:40px}
+.player[data-mobile=portrait] footer{display:grid;grid-template-columns:1fr auto;grid-template-areas:"title title" "meta links";align-items:center;gap:8px;margin:13px 14px}
+.player[data-mobile=portrait] .foottext{display:contents}
+.player[data-mobile=portrait] h2{grid-area:title;font-size:clamp(14px,4.05vw,17px);font-weight:700;line-height:1.4;letter-spacing:-.05em;text-wrap:balance}
+.player[data-mobile=portrait] .meta{grid-area:meta;font-size:12px;margin:0}
+.player[data-mobile=portrait] .sources{grid-area:links}
+.player[data-mobile=portrait] .sources button{min-height:34px;padding:5px 12px}
+.player[data-mobile=portrait] aside{margin:0 12px;border-radius:6px}
+.player[data-mobile=portrait] .cue-scroll{flex-shrink:0}
+.player[data-mobile=portrait] .chapters button{padding-inline:12px}
+@media(max-width:355px){
+ .player[data-mobile=portrait] .chapters button{font-size:13px;gap:10px;padding-inline:9px}
+ .player[data-mobile=portrait] .sources button{padding-inline:8px}
+}
+.player[data-mobile=landscape]{--bar:46px;--foot:49px;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--video-h:calc(100dvh - var(--bar) - var(--foot) - var(--top) - var(--bottom));
+ display:grid;grid-template-areas:"mast mast" "screen chapters" "info info";grid-template-rows:var(--bar) var(--video-h) var(--foot);
+ grid-template-columns:minmax(0,1fr) clamp(202px,32vw,320px);column-gap:10px;align-items:center;padding:var(--top) max(10px,var(--safe-r)) var(--bottom) max(10px,var(--safe-l))}
+.player[data-mobile=landscape] .mast{grid-area:mast;display:flex;align-items:center;flex-direction:row;margin:0;gap:12px}
+.player[data-mobile=landscape] .logo{font-size:16px;margin-right:auto}
+.player[data-mobile=landscape] .clips{flex:none;width:auto;gap:4px}
+.player[data-mobile=landscape] .clips button{padding:8px 10px;gap:6px;flex:none;min-height:34px;white-space:nowrap;font-size:13px}
+.player[data-mobile=landscape] .clips time{font-size:11px}
+.player[data-mobile=landscape] .screen:not(:fullscreen):not(.wide){height:auto;aspect-ratio:16/9;width:min(100%,calc(var(--video-h) * 16 / 9))}
+.player[data-mobile=landscape] aside{align-self:stretch;min-height:0;margin:0}
+.player[data-mobile=landscape] .cap{height:36px;font-size:14px;padding-inline:10px}
+.player[data-mobile=landscape] .cue-scroll{flex:1;min-height:0}
+.player[data-mobile=landscape] .chapters button{font-size:13px;padding:0 8px;gap:9px}
+.player[data-mobile=landscape] .chapters time{font-size:12px}
+.player[data-mobile=landscape] .last-cue button:last-child{min-height:39px;height:39px}
+.player[data-mobile=landscape] footer{display:flex;flex-direction:row;align-items:center;margin:0;gap:8px}
+.player[data-mobile=landscape] .foottext{display:flex;align-items:center;gap:12px;min-width:0}
+.player[data-mobile=landscape] h2{font-size:14px;line-height:1.35;letter-spacing:-.045em}
+.player[data-mobile=landscape] .meta{font-size:11px;margin:0}
+.player[data-mobile=landscape] .sources{padding:2px;gap:2px;align-self:center}
+.player[data-mobile=landscape] .sources button{font-size:12px;min-height:30px;padding:4px 9px}
+.player[data-mobile=landscape] .sources svg{display:inline-block}
+.player[data-mobile=landscape].fold{--bar:0px;grid-template-areas:"screen screen screen screen" "info clips links fold";grid-template-rows:var(--video-h) var(--foot);grid-template-columns:minmax(0,1fr) auto auto auto;justify-items:start}
+.player[data-mobile=landscape].fold :is(.mast,footer){display:contents}
+.player[data-mobile=landscape].fold :is(.logo,.meta){display:none}
+.player[data-mobile=landscape].fold .foottext{grid-area:info}
+.player[data-mobile=landscape].fold h2{font-size:13px}
+.player[data-mobile=landscape].fold .clips{grid-area:clips}
+.player[data-mobile=landscape].fold .clips time{display:none}
+.player[data-mobile=landscape].fold .sources{grid-area:links}
+.player[data-mobile=landscape].fold [data-chapter-toggle]{grid-area:fold}
+@media(orientation:landscape) and (max-width:735px){
+ .player[data-mobile=landscape] .meta,.player[data-mobile=landscape] .sources svg,.player[data-mobile=landscape] .clips time{display:none}
+ .player[data-mobile=landscape].fold .foottext{display:none}
+ .player[data-mobile=landscape].fold .clips{grid-column:1/3}
+ .player[data-mobile=landscape] .chapters button{font-size:12px;gap:7px;padding-inline:6px}
+}
+@media(orientation:landscape) and (max-width:510px){
+ .player[data-mobile=landscape] .logo{display:none}
+ .player[data-mobile=landscape] .sources button,.player[data-mobile=landscape] .clips button,.player[data-mobile=landscape] [data-chapter-toggle]{padding-inline:5px;font-size:12px}
+ .player[data-mobile=landscape]{grid-template-columns:minmax(0,1fr) 180px;column-gap:5px}
+}
+
+.screen{min-height:200px;min-width:200px}
+.surface iframe{border:0;display:block;width:100%;height:100%}
+.screen[data-source=youtube] :is(.action,.deck),.screen.failed :is(.action,.deck){display:none}
+.screen.failed .fault{background:#10252c}
+.screen .fault a{font-weight:600;color:var(--green)}
+.sources button{cursor:pointer;background:none;color:#bcd0d2}
+.sources button[aria-pressed=true]{color:var(--green);background:#163a39}
+.sources .open{display:grid;place-items:center;min-height:30px;min-width:32px;color:#bcd0d2;border-radius:4px}
+.sources .open svg{display:block;width:15px;height:15px}
+.sources .open:hover,.sources button:hover{background:#224345;color:#a3f2df}
+.cap .elapsed{margin-left:auto;font:500 12px/1.2 Consolas,monospace;color:#bad0d1;letter-spacing:0;white-space:nowrap}
+.player[data-mobile] .cap .qty{margin:0}
+.cap .elapsed b{color:var(--green);font-weight:600}
+.chapters button:hover:not([aria-current]){background:#173439}
+@media(orientation:landscape) and (max-width:735px){
+ .player[data-mobile=landscape] .cap .elapsed{font-size:11px}
+ .player[data-mobile=landscape] .cap .qty{display:none}
+ .player[data-mobile=landscape] .sources .open svg{display:block}
+}
+@media(orientation:landscape) and (max-width:600px){
+ .player[data-mobile=landscape] .sources .open{min-width:27px}
+ .player[data-mobile=landscape] h2{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:295px){
+ .player[data-mobile=landscape]{--video-h:200px}
+}
+@media(max-width:355px){
+ .player[data-mobile=portrait] .sources .open{min-width:25px}
+ .player[data-mobile=portrait] .meta{font-size:10px}
+}
+
+.sources a.open{display:flex;gap:6px;padding:6px 10px;background:#163a39;color:#9aeed9;font-size:14px;font-weight:650}
+.sources a.open:hover{background:#204e4b}
+.sources a.open svg:first-child{width:18px}
+@media(max-width:980px){.sources a.open{font-size:13px;padding:5px 8px}}
+@media(max-width:600px){.sources a.open svg:first-child{display:none}}
 </style>
 </head>
-<body>
-<main>
-<header>
-<div class="logo"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0 19.4 12.6 32 16 19.4 19.4 16 32 12.6 19.4 0 16 12.6 12.6Z"/><path d="m26 1 1.2 3.8L31 6l-3.8 1.2L26 11l-1.2-3.8L21 6l3.8-1.2Z"/></svg>Project Stellar</div>
-<nav aria-label="플레이 영상 선택">
-<a id="boss" href="?clip=boss">보스전 <time datetime="PT4M23S">04:23</time></a>
-<a id="droids" href="?clip=droids">일반전 <time datetime="PT1M13S">01:13</time></a>
-</nav>
-</header>
-<section aria-labelledby="title">
-<video controls playsinline preload="auto" aria-labelledby="title"></video>
-<button type="button" id="start" aria-label="영상 재생" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3 29 16 8 29Z" fill="currentColor"/></svg></button>
-<div id="notice" role="status" hidden>영상을 불러오지 못했습니다.<button type="button" id="retry">다시 재생</button></div>
-<noscript>이 페이지에서 영상을 보려면 자바스크립트를 켜 주세요.</noscript>
-</section>
-<footer><h1 id="title"></h1><span class="meta">QHD&nbsp; · &nbsp;60 FPS</span></footer>
+<body data-entry="c">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+
+
+
+
+ <symbol id="icon-open" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15m0-10H4v15h15v-5"/></symbol>
+ <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></symbol>
+
+
+
+ <symbol id="icon-yt" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4"/><path d="M10 9v6l5-3z" stroke-width=".8" fill="currentColor"/></symbol>
+
+
+
+</svg>
+<main id="board" data-view="solo" aria-label="Project Stellar 영상 플레이어">
+ <article class="pane variant-c" aria-label="전투 영상과 챕터">
+  <div class="player">
+   <header class="mast"><div class="logo"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0 19.4 12.6 32 16 19.4 19.4 16 32 12.6 19.4 0 16 12.6 12.6Z"/><path d="m26 1 1.2 3.8L31 6l-3.8 1.2L26 11l-1.2-3.8L21 6l3.8-1.2Z"/></svg>Project Stellar</div>
+    <nav class="clips" aria-label="영상 선택">
+     <button data-clip="boss">보스전 <time>07:35</time></button>
+     <button data-clip="droids">일반전 <time>03:15</time></button>
+    </nav>
+   </header>
+   <div class="layout">
+    <div class="screen">
+     <div class="surface"></div>
+     <div class="fault" role="alert" hidden><span></span><button class="retry">다시 시도</button><a target="_blank" rel="noopener">YouTube에서 열기 ↗</a></div>
+    </div>
+    <aside aria-label="챕터"></aside>
+   </div>
+   <footer><div class="foottext"><h2></h2><span class="meta">QHD　·　30 FPS</span></div>
+    <div class="sources" role="group" aria-label="재생 경로">
+     <a class="open" target="_blank" rel="noopener" title="현재 위치에서 YouTube 열기" aria-label="현재 위치에서 YouTube 열기"><svg><use href="#icon-yt"/></svg>YouTube<svg><use href="#icon-open"/></svg></a>
+    </div>
+   </footer>
+  </div>
+ </article>
 </main>
+<div id="message" role="status" aria-live="polite"></div>
+<noscript><a href="https://youtu.be/fV6NMgz2s7g">보스전</a> · <a href="https://youtu.be/lm0MMX_zfT8">일반전</a></noscript>
 <script>
-'use strict';
-const clips={
-  boss:['Annihilator 보스전','Stellar-Annihilator-Full-Fight-QHD60-1x.mp4'],
-  droids:['드로이드 일반전','Stellar-Droid-Encounter-QHD60-1x.mp4']
+const FILMS = {
+  "boss": {
+    "title": "패링과 저스트 회피의 서로 다른 보상과 활용",
+    "kind": "보스전",
+    "label": "V14",
+    "duration": 454.5,
+    "fps": 30,
+    "chapters": [
+      {
+        "name": "표지",
+        "frame": 0,
+        "end": 120
+      },
+      {
+        "name": "전투 미리보기 안내",
+        "frame": 120,
+        "end": 240
+      },
+      {
+        "name": "전투 미리보기",
+        "frame": 240,
+        "end": 660
+      },
+      {
+        "name": "전투 시스템 안내",
+        "frame": 660,
+        "end": 795
+      },
+      {
+        "name": "플레이어의 방어 동작",
+        "frame": 795,
+        "end": 1554
+      },
+      {
+        "name": "보스의 방어 제한 패턴",
+        "frame": 1554,
+        "end": 1800
+      },
+      {
+        "name": "같은 돌진 베기, 두 가지 방어 방식",
+        "frame": 1800,
+        "end": 2157
+      },
+      {
+        "name": "패링과 무력화",
+        "frame": 2157,
+        "end": 2412
+      },
+      {
+        "name": "일반 처형과 치명 처형",
+        "frame": 2412,
+        "end": 3222
+      },
+      {
+        "name": "저스트 회피와 반격",
+        "frame": 3222,
+        "end": 3528
+      },
+      {
+        "name": "전투 자원 획득",
+        "frame": 3528,
+        "end": 4005
+      },
+      {
+        "name": "베타 에너지 활용",
+        "frame": 4005,
+        "end": 4845
+      },
+      {
+        "name": "버스트 에너지 활용",
+        "frame": 4845,
+        "end": 5535
+      },
+      {
+        "name": "전체 플레이 안내",
+        "frame": 5535,
+        "end": 5700
+      },
+      {
+        "name": "보스전 전체 플레이",
+        "frame": 5700,
+        "end": 13635
+      }
+    ],
+    "youtube": "fV6NMgz2s7g"
+  },
+  "droids": {
+    "title": "교전 인원에 따른 적 AI의 공격 패턴",
+    "kind": "일반전",
+    "label": "V5",
+    "duration": 195.1,
+    "fps": 30,
+    "chapters": [
+      {
+        "name": "표지",
+        "frame": 0,
+        "end": 120
+      },
+      {
+        "name": "전투 미리보기 안내",
+        "frame": 120,
+        "end": 225
+      },
+      {
+        "name": "전투 미리보기",
+        "frame": 225,
+        "end": 758
+      },
+      {
+        "name": "전투 시스템 안내",
+        "frame": 758,
+        "end": 908
+      },
+      {
+        "name": "전투 참여와 역할 배정",
+        "frame": 908,
+        "end": 1784
+      },
+      {
+        "name": "단독 교전과 공격 패턴 변화",
+        "frame": 1784,
+        "end": 2084
+      },
+      {
+        "name": "스트라이커의 공격 패턴",
+        "frame": 2084,
+        "end": 2384
+      },
+      {
+        "name": "레인저의 공격 패턴",
+        "frame": 2384,
+        "end": 2684
+      },
+      {
+        "name": "근접 패링과 무력화",
+        "frame": 2684,
+        "end": 3074
+      },
+      {
+        "name": "탄 반사와 무력화",
+        "frame": 3074,
+        "end": 3494
+      },
+      {
+        "name": "전체 플레이 안내",
+        "frame": 3494,
+        "end": 3659
+      },
+      {
+        "name": "일반전 전체 플레이",
+        "frame": 3659,
+        "end": 5853
+      }
+    ],
+    "youtube": "lm0MMX_zfT8"
+  }
 };
-const key=new URLSearchParams(location.search).get('clip')==='droids'?'droids':'boss';
-const [label,asset]=clips[key];
-const video=document.querySelector('video'),start=document.getElementById('start'),notice=document.getElementById('notice');
-document.getElementById(key).setAttribute('aria-current','page');
-document.getElementById('title').textContent=label;
-document.title=label+' · Project Stellar';
-video.addEventListener('playing',()=>{start.hidden=true;notice.hidden=true});
-video.addEventListener('play',()=>{start.hidden=true});
-video.addEventListener('error',()=>{notice.hidden=false;start.hidden=true});
-function play(){
-  video.play().catch(e=>{
-    if(e.name==='NotAllowedError') start.hidden=false;
-    else if(e.name!=='AbortError') notice.hidden=false;
-  });
+
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const svg=name=>'<svg aria-hidden="true"><use href="#icon-'+name+'"/></svg>';
+const node=$('.pane'), slots=[{node}], screenBox=$('.screen'), surface=$('.surface');
+const sidePanel=$('aside'),external=$('.open'),faultBox=$('.fault');
+const pad=v=>String(v).padStart(2,'0');
+function clock(seconds, round=false){
+  const n=Math.max(0,round?Math.round(seconds):Math.floor(seconds));
+  return pad(Math.floor(n/60))+':'+pad(n%60);
 }
-start.addEventListener('click',play);
-document.getElementById('retry').addEventListener('click',()=>{notice.hidden=true;video.load();play()});
-video.src='https://github.com/Razria93/razria93.github.io/releases/download/stellar-gameplay-20261211/'+asset;
-play();
+const query=new URLSearchParams(location.search);
+let clip=query.get('clip')==='droids'?'droids':'boss';
+let film=FILMS[clip], at=-1, position=0, desired=false;
+let yt=null, ready=false, generation=0, initTimer, messageTimer;
+let pending=null, requestedAt=0, muted=false;
+const clamp=s=>Math.max(0,Math.min(Number(s)||0,film.duration-.05));
+const frameTime=i=>film.chapters[i].frame/film.fps;
+const frameIndex=t=>Math.max(0,film.chapters.findLastIndex(c=>c.frame<=t*film.fps+.001));
+function tell(text){
+  $('#message').textContent=text;
+  clearTimeout(messageTimer);
+  messageTimer=setTimeout(()=>$('#message').textContent='',3500);
+}
+function address(t){
+  const u=new URL(location.href);
+  u.searchParams.set('clip',clip);
+  if(t>0)u.searchParams.set('t',String(Math.round(t*1000000)/1000000));
+  else u.searchParams.delete('t');
+  history.replaceState(null,'',u);
+}
+function updateLink(){
+  const url='https://www.youtube.com/watch?v='+film.youtube+'&t='+Math.floor(position)+'s';
+  if(external.href!==url)external.href=url;
+  if(!faultBox.hidden)$('a',faultBox).href=url;
+}
+function syncProgress(force=false){
+  const text=clock(position)+' / '+clock(film.duration,true);
+  const elapsed=$('.elapsed');
+  if(!elapsed)return;
+  if(elapsed.textContent!==text){
+    elapsed.innerHTML='<b>'+clock(position)+'</b> / '+clock(film.duration,true);
+    updateLink();
+  }
+  const k=frameIndex(position);
+  if(!force&&k===at)return;
+  at=k;
+  for(const row of all('[data-cue]',sidePanel)){
+    if(Number(row.dataset.cue)!==k){row.removeAttribute('aria-current');continue}
+    row.setAttribute('aria-current','step');
+    const list=row.parentElement;
+    if(!list.clientHeight||list.classList.contains('last-cue'))continue;
+    const pinned=list.classList.contains('cue-scroll')?0:list.lastElementChild.offsetHeight;
+    if(pinned && row===list.lastElementChild)list.scrollTop=list.scrollHeight;
+    else if(row.offsetTop<list.scrollTop)list.scrollTop=row.offsetTop;
+    else if(row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight-pinned)
+      list.scrollTop=row.offsetTop+row.offsetHeight-list.clientHeight+pinned;
+  }
+}
+function layout(){
+  document.title=film.kind+' · '+film.title+' | Project Stellar';
+  for(const b of all('[data-clip]'))b.setAttribute('aria-pressed',String(b.dataset.clip===clip));
+  $('h2').textContent=film.title;
+  sidePanel.innerHTML='<div class="cap">'+svg('list')+'챕터<span class="qty">'+film.chapters.length+'</span><span class="elapsed" aria-label="재생 시간"></span></div><div class="chapters"></div>';
+  const list=$('.chapters',sidePanel);
+  for(const [i,c] of film.chapters.entries()){
+    const b=document.createElement('button');
+    b.type='button';b.dataset.cue=i;b.title=c.name;
+    b.innerHTML='<time>'+clock(frameTime(i),true)+'</time><span>'+c.name+'</span>';
+    b.onclick=()=>{
+      seek(frameTime(i),true);
+      const rect=screenBox.getBoundingClientRect();
+      if(rect.top<0||rect.bottom>innerHeight)screenBox.scrollIntoView({block:'nearest'});
+    };
+    list.append(b);
+  }
+  syncProgress(true);
+}
+function didFail(reason){
+  clearTimeout(initTimer);
+  desired=false;pending=null;ready=false;
+  const broken=yt;yt=null;
+  if(broken?.destroy)broken.destroy();
+  surface.replaceChildren();
+  screenBox.classList.add('failed');
+  $('span',faultBox).textContent=reason;
+  faultBox.hidden=false;
+  updateLink();
+}
+function readPosition(){
+  if(!faultBox.hidden)return;
+  let seconds;
+  if(yt && ready){
+    const state=yt.getPlayerState();
+    if(state===1||state===2||state===0)seconds=yt.getCurrentTime();
+  }
+  if(!Number.isFinite(seconds))return;
+  // Ignore the previous playback position until the new seek has landed.
+  if(pending!==null && Math.abs(seconds-pending)>1.25 && performance.now()-requestedAt<2300)return;
+  pending=null;position=Math.max(0,Math.min(seconds,film.duration));syncProgress();
+}
+function paused(){
+  if(!yt||!ready)return !desired;
+  const state=yt.getPlayerState();
+  return state!==1 && !(state===3&&desired);
+}
+function halt(){
+  desired=false;
+  if(yt&&ready)yt.pauseVideo();
+}
+function play(){
+  desired=true;
+  if(yt&&ready)yt.playVideo();
+}
+function seek(t,start=false){
+  if(!faultBox.hidden){load(clip,t,start);address(position);return}
+  position=clamp(t);pending=position;requestedAt=performance.now();
+  if(start)desired=true;
+  address(position);syncProgress(true);
+  if(yt&&ready){
+    if(!start&&[5,-1].includes(yt.getPlayerState()))yt.cueVideoById({videoId:film.youtube,startSeconds:position});
+    else yt.seekTo(position,true);
+  }
+  if(start)play();
+}
+let apiLoading;
+function youtubeAPI(){
+  if(window.YT?.Player)return Promise.resolve();
+  if(!apiLoading)apiLoading=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    window.onYouTubeIframeAPIReady=()=>resolve();
+    s.src='https://www.youtube.com/iframe_api';
+    s.onerror=()=>{s.remove();apiLoading=null;reject(new Error('API'))};
+    document.head.append(s);
+  });
+  return apiLoading;
+}
+async function showYoutube(ticket){
+  const current=()=>ticket===generation&&faultBox.hidden;
+  initTimer=setTimeout(()=>{
+    if(current()&&!ready){apiLoading=null;didFail('YouTube에 연결하지 못했습니다. 다시 시도하거나 YouTube에서 열어 주세요.')}
+  },15000);
+  try{
+    await youtubeAPI();
+    if(!current())return;
+    const mount=document.createElement('div');
+    surface.append(mount);
+    yt=new YT.Player(mount,{
+      width:'100%',height:'100%',videoId:film.youtube,
+      playerVars:{origin:location.origin,playsinline:1,controls:1,rel:0,start:Math.floor(position)},
+      events:{
+        onReady:e=>{
+          if(!current())return;
+          clearTimeout(initTimer);ready=true;
+          if(muted)e.target.mute();
+          else if(e.target.isMuted())muted=true;
+          if(desired){
+            e.target.seekTo(position,true);e.target.playVideo();
+          }else if(position>0){
+            e.target.cueVideoById({videoId:film.youtube,startSeconds:position});
+          }
+        },
+        onStateChange:e=>{
+          if(!current()||!ready)return;
+          if(e.data===1)desired=true;
+          if(e.data===0||e.data===2)desired=false;
+          readPosition();
+        },
+        onAutoplayBlocked:()=>{
+          if(current()){desired=false;tell('영상 안의 재생 버튼을 눌러 주세요.')}
+        },
+        onError:e=>{
+          if(current())didFail('YouTube 재생 오류 '+e.data+' · YouTube에서 직접 열거나 다시 시도해 주세요.');
+        }
+      }
+    });
+    const frame=yt.getIframe();
+    frame.title=film.kind+' · '+film.title;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+  }catch{
+    if(current())didFail('YouTube 플레이어를 불러오지 못했습니다. 연결을 확인해 주세요.');
+  }
+}
+function load(key,t,start){
+  const ticket=++generation;
+  clearTimeout(initTimer);
+  if(yt){
+    if(ready){muted=yt.isMuted();yt.pauseVideo()}
+    yt.destroy();yt=null;
+  }
+  surface.replaceChildren();
+  document.body.classList.remove('running','quiet');
+  screenBox.classList.remove('failed');faultBox.hidden=true;
+  ready=false;
+  film=FILMS[key];clip=key;at=-1;position=clamp(t);desired=start;
+  pending=position;requestedAt=performance.now();
+  layout();updateLink();showYoutube(ticket);
+}
+$('.retry').onclick=()=>load(clip,position,true);
+external.onclick=()=>{readPosition();updateLink();halt()};
+for(const b of all('[data-clip]'))b.onclick=()=>{
+  if(b.dataset.clip===clip)return;
+  load(b.dataset.clip,0,!paused());
+  address(0);
+};
+function toggle(){if(paused())play();else halt()}
+function toggleMute(){
+  if(ready&&yt){if(yt.isMuted())yt.unMute();else yt.mute()}
+}
+window.addEventListener('resize',()=>requestAnimationFrame(()=>syncProgress(true)));
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.closest('input,select,a'))return;
+  if(e.code==='Space'){
+    if(e.target.closest('button')&&e.target.matches(':focus-visible'))return;
+    e.preventDefault();if(!e.repeat)toggle();
+  }else if(e.code==='ArrowRight'||e.code==='ArrowLeft'){
+    e.preventDefault();seek(position+(e.code==='ArrowRight'?5:-5));
+  }else if(e.code==='KeyM'&&!e.repeat)toggleMute();
+});
+load(clip,Number(query.get('t')),false);
+setInterval(readPosition,150);
+
+'use strict';
+// The same C player owns the video, timeline and chapter controls in every orientation.
+(()=>{
+ const portrait=matchMedia('(max-width: 600px) and (orientation: portrait)');
+ const landscape=matchMedia('(max-width: 980px) and (max-height: 540px) and (orientation: landscape)');
+ const pane=slots[0].node, player=$('.player',pane), mast=$('.mast',pane);
+ const side=$('aside',pane), footer=$('footer',pane), layoutBox=$('.layout',pane);
+ const toggle=document.createElement('button');
+ toggle.dataset.chapterToggle='';
+ toggle.type='button';
+ toggle.setAttribute('aria-controls','mobile-chapters');
+ side.id='mobile-chapters';
+ let collapsed=false, mode='', lastActive=null;
+ function accountForSpace(){
+   if(!mode||side.hidden)return;
+   const list=$('.cue-scroll',side);
+   if(!list)return;
+   const cap=$('.cap',side);
+   const portable=mode==='portrait';
+   const limit=portable? Math.max(44*4,Math.floor(innerHeight-side.getBoundingClientRect().top-scrollY-16-cap.offsetHeight-47)):
+     Math.max(72,side.clientHeight-cap.offsetHeight-40);
+   const rows=portable?Math.min(10,Math.max(4,Math.floor(limit/44))):Math.max(1,Math.floor(limit/39));
+   const height=portable?Math.min(51,Math.floor(limit/rows)):limit/rows;
+   side.style.setProperty('--row-h',height+'px');
+   if(portable)list.style.height=(height*rows)+'px';
+   else list.style.removeProperty('height');
+ }
+ function follow(){
+   if(!mode||side.hidden)return;
+   const list=$('.cue-scroll',side);
+   const b=list?.querySelector('[aria-current="step"]');
+   if(b&&list.clientHeight){
+     const size=b.getBoundingClientRect().height/(list.getBoundingClientRect().height/list.clientHeight);
+     const y=b.offsetTop;
+     if(y<list.scrollTop-1)list.scrollTop=y;
+     if(y+size>list.scrollTop+list.clientHeight+1)list.scrollTop=y+size-list.clientHeight;
+   }
+   lastActive=b;
+ }
+ function render(){
+   const next=portrait.matches?'portrait':landscape.matches?'landscape':'';
+   const switching=next!==mode;
+   mode=next;
+   if(!mode){
+     if(switching){
+       delete player.dataset.mobile;
+       player.classList.remove('fold');
+       toggle.remove();
+       side.hidden=false;
+       layoutBox.after(footer);
+       const pin=$('.last-cue',side),list=$('.cue-scroll',side);
+       if(pin&&list){list.append(pin.firstElementChild);pin.remove();list.classList.remove('cue-scroll');list.style.height=''}
+       side.removeAttribute('style');
+       syncProgress(true);
+     }
+     return;
+   }
+   player.dataset.mobile=mode;
+   const foldedNow=mode==='landscape'&&collapsed;
+   player.classList.toggle('fold',foldedNow);
+   side.hidden=foldedNow;
+   if(mode==='landscape'){
+     if(toggle.parentNode!==mast)mast.append(toggle);
+     toggle.setAttribute('aria-expanded',String(!foldedNow));
+     toggle.innerHTML=svg('list')+(foldedNow?'챕터 열기':'챕터 접기');
+   }else toggle.remove();
+   if(footer.parentNode!==layoutBox)side.before(footer);
+   if(!$('.last-cue',side)){
+     const list=$('.chapters',side);
+     list.classList.add('cue-scroll');
+     list.setAttribute('aria-label','장면 목록');
+     const pin=document.createElement('div');
+     pin.className='chapters last-cue';
+     pin.append(list.lastElementChild);
+     side.append(pin);
+   }
+   accountForSpace();follow();
+ }
+ const previous=layout;
+ layout=function(){previous();render()};
+ toggle.onclick=()=>{collapsed=!collapsed;render()};
+ window.addEventListener('resize',render);
+ portrait.addEventListener('change',render);
+ landscape.addEventListener('change',render);
+ const tracker=new MutationObserver(()=>{
+  if(mode&&!side.hidden&&lastActive!==$('.cue-scroll [aria-current=step]',side))follow();
+ });
+ tracker.observe(side,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+ render();
+ document.fonts.ready.then(render);
+})();
+
 </script>
-</body>
-</html>
+</body></html>
